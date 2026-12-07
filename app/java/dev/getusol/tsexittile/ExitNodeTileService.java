@@ -1,5 +1,6 @@
 package dev.getusol.tsexittile;
 
+import android.graphics.drawable.Icon;
 import android.os.Handler;
 import android.os.Looper;
 import android.service.quicksettings.Tile;
@@ -64,6 +65,7 @@ public class ExitNodeTileService extends TileService {
         String observed = Prefs.getObservedNode(this);
         boolean synced = TailscaleNotificationListener.isPermissionGranted(this) && Prefs.hasLiveSync(this);
 
+        tile.setIcon(Icon.createWithResource(this, R.drawable.ic_tile_exit));
         tile.setLabel(getString(R.string.tile_label));
         if (synced && !Prefs.isVpnConnected(this)) {
             tile.setState(Tile.STATE_INACTIVE);
