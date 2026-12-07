@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Exit Node 磁贴</string>
+    <string name="tile_label">Exit Node</string>
+    <string name="listener_label">Tailscale Exit Node 状态同步</string>
+</resources>
