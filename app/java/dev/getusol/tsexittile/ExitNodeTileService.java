@@ -18,6 +18,22 @@ public class ExitNodeTileService extends TileService {
     @Override
     public void onClick() {
         super.onClick();
+        boolean synced = TailscaleNotificationListener.isPermissionGranted(this) && Prefs.hasLiveSync(this);
+        if (synced && !Prefs.isVpnConnected(this)) {
+            TailscaleBridge.connectVpn(this);
+            Tile tile = getQsTile();
+            if (tile != null) {
+                tile.setState(Tile.STATE_INACTIVE);
+                tile.setSubtitle("连接中...");
+                tile.updateTile();
+            }
+            handler.postDelayed(() -> {
+                TailscaleNotificationListener.syncNow();
+                refreshTile();
+            }, 2500);
+            return;
+        }
+
         String targetNode = Prefs.getExitNode(this);
         boolean currentlyActive = Prefs.isActive(this);
 
