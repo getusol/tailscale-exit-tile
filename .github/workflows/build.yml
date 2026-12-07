@@ -14,12 +14,13 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Restore signing keystore
-        if: ${{ secrets.KEYSTORE_B64 != '' }}
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          mkdir -p .keystore
-          printf '%s' "$KEYSTORE_B64" | base64 -d > .keystore/release.jks
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p .keystore
+            printf '%s' "$KEYSTORE_B64" | base64 -d > .keystore/release.jks
+          fi
       - name: Install Android SDK components
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
